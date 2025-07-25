@@ -42,6 +42,50 @@ graph TD
   System   --> SU
 ```
 
+### Diagram Code
+
+```ts
+graph TD
+  %% Actors
+  User[Regular User]
+  Manager[Project Manager]
+  System[Notification Service]
+
+  %% Use‑Case Groups
+  subgraph Task Management
+    CT(["Create Task"])
+    AS(["Assign Task"])
+    SD(["Set/Update Due Date"])
+    PR(["Set/Update Priority"])
+    CO(["Add Comment"])
+    CP(["Complete Task"])
+    RE(["Reopen Task"])
+  end
+
+  subgraph Notifications
+    SN(["Send Due Reminder"])
+    SU(["Send Daily Summary"])
+  end
+
+  subgraph Reporting
+    GR(["Generate Task Report"])
+  end
+
+  %% Relationships
+  User     --> CT
+  User     --> CO
+  User     --> CP
+  User     --> RE
+
+  Manager  --> AS
+  Manager  --> SD
+  Manager  --> PR
+  Manager  --> GR
+
+  System   --> SN
+  System   --> SU
+```
+
 ### Diagram Breakdown & Analytic Event Mapping
 
 - **Actors**

@@ -13,9 +13,24 @@ stateDiagram-v2
     Archived --> [*]
 ```
 
+### Diagram Code
+
+```ts
+stateDiagram-v2
+    [*] --> New
+
+    New --> InProgress : start
+    InProgress --> Blocked    : block
+    Blocked    --> InProgress : unblock
+    InProgress --> Completed  : complete
+    Completed  --> Archived   : archive
+
+    Archived --> [*]
+```
+
 ### Diagram Breakdown
 
-- **\[*\] → New**  
+- **\[\*\] → New**  
   The “start” pseudo‑state shows that every to‑do item begins its life in the **New** state upon creation.
 
 - **New → InProgress (`start`)**  
@@ -33,10 +48,11 @@ stateDiagram-v2
 - **Completed → Archived (`archive`)**  
   To keep your board clean, you can **archive** finished items. This moves them into **Archived**—a final “resting” state.
 
-- **Archived → \[*\]**  
+- **Archived → \[\*\]**  
   The “end” pseudo‑state shows that archiving effectively ends the lifecycle.
 
 ---
+
 ```ts
 // todoMachine.ts
 import { createMachine, state, transition } from "robot3";
@@ -53,12 +69,11 @@ export const todoMachine = createMachine({
   completed: state(transition("archive", "archived")),
   archived: state(), // final state, no outgoing transitions
 });
-
 ```
 
 ```tsx
 // TodoItem.tsx
-import React from 'react';
+import React from "react";
 import { useMachine } from "react-robot";
 import { todoMachine, TodoEvent } from "./todoMachine";
 

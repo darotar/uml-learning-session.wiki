@@ -18,6 +18,26 @@ sequenceDiagram
     UIForm-->>User: display confirmation & new item in list
 ```
 
+### Diagram Code
+
+```
+sequenceDiagram
+    participant User
+    participant UIForm
+    participant TodoService
+    participant API
+    participant Database
+
+    User->>UIForm: fill in “title” & “details” and click Submit
+    UIForm->>TodoService: createTodo({ title, details })
+    TodoService->>API: POST /todos with payload
+    API->>Database: INSERT new record into todos table
+    Database-->>API: return inserted todo (with id, timestamps)
+    API-->>TodoService: respond with created todo object
+    TodoService-->>UIForm: return success & todo data
+    UIForm-->>User: display confirmation & new item in list
+```
+
 ### Diagram Breakdown
 
 1. **User → UIForm (`fill in “title” & “details” and click Submit`)**  
