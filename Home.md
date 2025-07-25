@@ -14,7 +14,7 @@ This way of discussion is a unifying for
 
 ## How It Works
 
-Throughout this Wiki you’ll find a handful of hands‑on examples that follow the same simple pattern:
+Throughout this Wiki you’ll find 4 hands‑on examples that follow the same simple pattern:
 
 1. **Draw a UML diagram** in Mermaid  
 2. **Ask AI for a “Diagram Breakdown”** — a human‑readable explanation of every element  
