@@ -32,5 +32,5 @@ These snippets aren’t “production‑ready” out of the box—you’ll still
 
 ---
 
-Dive in, try out the examples on your machine, and imagine how UML + AI could reshape the way we design, document, and build software—one diagram at a time.
+Dive in, try out the examples on your machine, and imagine how UML + AI could reshape the way we design, document, and build software
 
